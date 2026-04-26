@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dice Barricade Defense</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud">
+      <div class="hud-item"><span>웨이브</span><strong id="waveText">1 / 20</strong></div>
+      <div class="hud-item"><span>골드</span><strong id="goldText">0</strong></div>
+      <div class="hud-item"><span>다이아</span><strong id="diamondText">0</strong></div>
+      <div class="hud-item"><span>성벽 HP</span><strong id="barricadeText">0 / 0</strong></div>
+      <div class="hud-item"><span>공격력</span><strong id="attackDamageText">0</strong></div>
+      <div class="hud-item"><span>공격속도</span><strong id="attackSpeedText">0</strong></div>
+      <div class="hud-item"><span>타워 공격력</span><strong id="towerDamageText">0</strong></div>
+      <div class="hud-item"><span>성벽 방어력</span><strong id="wallDefenseText">0</strong></div>
+      <div class="hud-item"><span>상태</span><strong id="stateText">준비</strong></div>
+      <button id="restartBtn" class="btn danger" type="button">새 게임</button>
+    </header>
+
+    <div class="layout">
+      <aside class="panel left-panel">
+        <h2>주사위 의미 / 누적 획득</h2>
+        <div id="diceGuide" class="dice-guide"></div>
+
+        <h2>스킬 슬롯 (1~3)</h2>
+        <div id="quickSlots" class="quick-slots"></div>
+        <p class="hint">주사위로 획득한 개수만큼만 사용 가능</p>
+
+        <h2>보유 아이템</h2>
+        <div id="leftItemInventory" class="left-item-inventory"></div>
+      </aside>
+
+      <section class="battle-wrap">
+        <canvas id="gameCanvas" width="1280" height="560"></canvas>
+        <div id="resultOverlay" class="overlay hidden"></div>
+      </section>
+
+      <aside class="panel right-panel">
+        <section class="menu-block">
+          <h2>골드 사용처 1) 스킬 구매</h2>
+          <label class="row">
+            <span>베팅 숫자 (1~5)</span>
+            <select id="skillBetSelect"></select>
+          </label>
+          <button id="buySkillBtn" class="btn" type="button">스킬 구매 (50G)</button>
+          <div id="skillRollResult" class="dice-result"></div>
+        </section>
+
+        <section class="menu-block">
+          <h2>골드 사용처 2) 업그레이드</h2>
+          <p id="upgradeCostText">현재 비용: 20G</p>
+          <div class="column-buttons">
+            <button id="upgradeTowerBtn" class="btn" type="button">보조 타워 공격력 상승</button>
+            <button id="upgradeWallBtn" class="btn" type="button">성벽 방어력 상승</button>
+            <button id="upgradeCrisisBtn" class="btn" type="button">위기탈출 발동 (10초 x2)</button>
+          </div>
+        </section>
+
+        <section class="menu-block">
+          <h2>다이아 사용처) 아이템 뽑기</h2>
+          <div id="itemBetOptions" class="item-bet-options"></div>
+          <button id="drawItemBtn" class="btn" type="button">아이템 뽑기</button>
+          <div id="itemRollResult" class="dice-result"></div>
+        </section>
+
+        <section class="menu-block">
+          <h2>주사위 History</h2>
+          <div id="diceFaceStats" class="dice-face-stats"></div>
+          <div id="doubleStats" class="double-stats"></div>
+        </section>
+
+      </aside>
+    </div>
+
+    <section class="log-panel">
+      <h2>전투 로그</h2>
+      <ul id="logList"></ul>
+    </section>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
